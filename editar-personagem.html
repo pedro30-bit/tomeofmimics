@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar Personagem</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/editar-personagem.css">
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- carregar o js como módulo -->
+    <script type="module" src="js/editar-personagem.js"></script>
+</head>
+
+<body>
+
+    <div class="page-padding">
+
+        <!-- HEADER -->
+        <header class="header">
+          <a href="index.html" class="logo">Tome of Mimics</a>
+
+          <nav class="nav">
+            <a href="personagens.html">Personagens</a>
+            <a href="timeline.html">Linha do Tempo</a>
+            <a href="conexoes.html">Conexões</a>
+          </nav>
+        </header>
+
+        <!-- TÍTULO -->
+        <h1 class="edit-title">Editar Personagem</h1>
+
+        <!-- CONTAINER PRINCIPAL -->
+        <main class="edit-container">
+
+            <!-- BLOCO SISTEMA -->
+            <section class="bloco" style="grid-column: 1 / -1;">
+                <label for="sistema-select">Sistema</label>
+                <select id="sistema-select">
+                    <option value="dnd" selected>Dungeons & Dragons</option>
+                    <option value="ordem">Ordem Paranormal</option>
+                </select>
+            </section>
+
+            <!-- COLUNA ESQUERDA -->
+            <section class="coluna">
+
+                <div class="bloco">
+                    <label for="input-nome">Nome</label>
+                    <input id="input-nome" type="text" />
+                </div>
+
+                <div class="bloco">
+                    <label id="label-raca" for="input-raca">Raça</label>
+                    <input id="input-raca" type="text" />
+                </div>
+
+                <div class="bloco">
+                    <label for="input-classe">Classe</label>
+                    <input id="input-classe" type="text" />
+                </div>
+
+                <div class="bloco">
+                    <label id="label-nivel" for="input-nivel">Nível</label>
+                    <input id="input-nivel" type="number" />
+                </div>
+
+                <div class="bloco">
+                    <label id="label-antecedente" for="input-antecedente">Antecedente</label>
+                    <input id="input-antecedente" type="text" />
+                </div>
+
+            </section>
+
+            <!-- COLUNA DIREITA -->
+            <section class="coluna">
+
+                <div class="bloco">
+                    <label for="textarea-descricao">Descrição Visual</label>
+                    <textarea id="textarea-descricao"></textarea>
+                </div>
+
+                <div class="bloco">
+                    <label for="textarea-historia">História</label>
+                    <textarea id="textarea-historia"></textarea>
+                </div>
+
+                <div class="bloco">
+                    <label for="textarea-poderes">Características & Poderes</label>
+                    <textarea id="textarea-poderes"></textarea>
+                </div>
+
+                <div class="bloco">
+                    <label for="textarea-equipamento">Equipamento</label>
+                    <textarea id="textarea-equipamento"></textarea>
+                </div>
+
+                <div class="bloco">
+                    <label for="textarea-proficiencias">Idiomas & Outras Proficiências</label>
+                    <textarea id="textarea-proficiencias"></textarea>
+                </div>
+
+                <div class="bloco">
+                    <label for="textarea-aliados">Aliados & Organizações</label>
+                    <textarea id="textarea-aliados"></textarea>
+                </div>
+
+            </section>
+
+            <!-- BOTÕES -->
+            <button class="save-btn" id="btn-salvar">Salvar Personagem</button>
+            <button class="pdf-btn" id="download-pdf">Baixar como PDF</button>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

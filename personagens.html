@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personagens</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/personagens.js"></script>
+</head>
+
+<body>
+
+  <!-- Stars -->
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="page-padding">
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="index.html" class="logo">Tome of Mimics</a>
+
+      <nav class="nav">
+        <a href="personagens.html">Personagens</a>
+        <a href="timeline.html">Linha do Tempo</a>
+        <a href="conexoes.html">Conexões</a>
+      </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <section class="characters-section">
+
+      <!-- Único container de cards -->
+      <div id="cardsContainer" class="personagens-container"></div>
+
+    </section>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/personagens.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+
+</body>
+</html>

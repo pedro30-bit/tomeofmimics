@@ -1,0 +1,395 @@
+/* --------- Seções gerais --------- */
+
+.connections-root {
+  margin-top: 28px;
+}
+
+.connections-section {
+  margin-top: 20px;
+}
+
+.connections-title {
+  font-size: 28px;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.connections-subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  color: #ddd;
+}
+
+.connections-character-block {
+  max-width: 360px;
+  margin-top: 10px;
+}
+
+.connections-label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.connections-select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #726da8;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.connections-hint {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-top: 6px;
+  color: #ccc;
+}
+
+/* --------- Canvas / Mapa infinito --------- */
+
+.connections-canvas {
+  margin-top: 24px;
+  position: relative;
+  height: calc(100vh - 260px);
+  min-height: 380px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: grab;
+
+  background: radial-gradient(circle at center, #0c0a18 0%, #070612 65%, #03010a 100%);
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.7);
+}
+
+.connections-canvas:active {
+  cursor: grabbing;
+}
+
+.connections-map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4000px;
+  height: 4000px;
+  transform-origin: 0 0;
+  background: transparent;
+}
+
+/* --------- Mensagem inicial --------- */
+
+.connections-empty-msg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+  font-size: 0.95rem;
+  z-index: 5;
+  color: #ddd;
+  pointer-events: none;
+}
+
+/* ==========================================
+   NÓS
+========================================== */
+
+.connection-node {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+
+  background: #726da8;
+  border: 2px solid #9a96e0;
+  color: #fff;
+
+  box-shadow: 0 0 14px rgba(0,0,0,0.5);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.2s ease,
+    border 0.2s ease;
+
+  z-index: 3;
+}
+
+.connection-node:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  box-shadow: 0 0 22px rgba(0,0,0,0.9);
+}
+
+.connection-node-label {
+  font-size: 0.7rem;
+  line-height: 1rem;
+  padding: 0 4px;
+  text-align: center;
+}
+
+/* --------- Nó raiz --------- */
+
+.connection-node--root {
+  width: 74px;
+  height: 74px;
+
+  background: radial-gradient(circle, #9b96ff 0%, #726da8 60%, #524f89 100%);
+  border-color: #d0cdff;
+
+  box-shadow:
+    0 0 25px rgba(155,150,255,0.9),
+    inset 0 0 12px rgba(255,255,255,0.2);
+}
+
+/* --------- Nó importante --------- */
+
+.connection-node--important {
+  background: radial-gradient(circle, #fff 0%, #dbcfff 25%, #b3a4ff 65%, #6b5bf1 100%);
+  border: 2px solid rgba(255,255,255,0.95);
+
+  box-shadow:
+    0 0 20px rgba(220,210,255,0.9),
+    0 0 36px rgba(180,160,255,0.5),
+    inset 0 0 16px rgba(255,255,255,0.5);
+}
+
+/* --------- Cores por categoria --------- */
+
+.connection-node--tipo-poder       { background:#C60059; border-color:#740034; }
+.connection-node--tipo-criatura    { background:#0AD4F7; border-color:#006273; }
+.connection-node--tipo-evento      { background:#F7DF0A; border-color:#746900; color:#000; }
+.connection-node--tipo-personagem  { background:#F73E0A; border-color:#8E1F00; }
+.connection-node--tipo-equipamento { background:#A30AF7; border-color:#47006E; }
+
+/* ==========================================
+   SLOTS (+) para adicionar nódulos
+========================================== */
+
+.connection-slot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+
+  border: 2px dashed #c0bbff;
+  background: rgba(0,0,0,0.4);
+  color: #c0bbff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+
+  transition:
+    0.15s ease background,
+    0.15s ease border-color,
+    0.15s ease transform,
+    0.15s ease box-shadow;
+
+  z-index: 2;
+}
+
+.connection-slot:hover {
+  background: rgba(114,109,168,0.9);
+  border-color: #fff;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.connection-slot--active {
+  box-shadow: 0 0 12px #ffd86b;
+  border-color: #ffd86b;
+}
+
+/* ==========================================
+   LINHAS (curvas com glow)
+========================================== */
+
+.connection-line {
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-opacity: 0.95;
+  fill: none;
+
+  stroke: currentColor;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+/* por tipo */
+.connection-line[data-type="poder"]       { color:#C60059; }
+.connection-line[data-type="criatura"]    { color:#0AD4F7; }
+.connection-line[data-type="evento"]      { color:#F7DF0A; }
+.connection-line[data-type="personagem"]  { color:#F73E0A; }
+.connection-line[data-type="equipamento"] { color:#A30AF7; }
+.connection-line[data-type="default"]     { color:#726DA8; }
+
+/* ==========================================
+   PAINÉIS (Categoria · Formulário · Ações)
+========================================== */
+
+.connection-panel {
+  position: fixed;
+  min-width: 260px;
+  max-width: 300px;
+
+  background: rgba(20,18,38,0.97);
+  border-radius: 14px;
+
+  border: 1px solid rgba(165,160,240,0.6);
+  padding: 16px;
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 18px 40px rgba(0,0,0,0.8);
+
+  z-index: 999;
+  color: #fff;
+}
+
+.connection-panel--hidden {
+  display: none;
+}
+
+.panel-title {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* --------- Grade das categorias --------- */
+
+.panel-types-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.type-card {
+  border-radius: 10px;
+  padding: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.type-card:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: #fff;
+}
+
+.type-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #000;
+}
+
+.type-color--poder       { background:#C60059; }
+.type-color--criatura    { background:#0AD4F7; }
+.type-color--evento      { background:#F7DF0A; }
+.type-color--personagem  { background:#F73E0A; }
+.type-color--equipamento { background:#A30AF7; }
+
+.type-label {
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+/* --------- Campos --------- */
+
+.panel-field {
+  margin-bottom: 12px;
+}
+
+.connections-input,
+.connections-textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+
+  background: rgba(0,0,0,0.35);
+  border: 1px solid #726da8;
+
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.connections-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* --------- Botões de ação --------- */
+
+.panel-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.panel-actions--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.panel-primary-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #726DA8;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.panel-primary-btn:hover {
+  background: #8c88d9;
+}
+
+.panel-secondary-btn,
+.panel-close-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.panel-secondary-btn:hover,
+.panel-close-btn:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+/* --------- Painel de ações do nódulo --------- */
+
+.node-actions-name {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+.node-actions-description {
+  font-size: 0.8rem;
+  opacity: 0.85;
+  color: #eee;
+  white-space: pre-line;
+  margin-bottom: 10px;
+}

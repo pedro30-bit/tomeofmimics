@@ -1,0 +1,183 @@
+body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    color: #fff;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fundo de estrelas */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('/mnt/data/2eecc7c2-7941-4476-8058-e8e61ed9c83f.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.06;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.page-padding {
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+    background: var(--surface);
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* ---------- TÍTULO ---------- */
+.edit-title {
+    margin: 45px 0 20px;
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- GRID PRINCIPAL ---------- */
+.edit-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 40px;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    row-gap: 35px;
+}
+
+/* ---------- BLOCOS (inputs/areas) ---------- */
+.bloco {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(114, 109, 168, 0.7);
+    padding: 18px 20px;
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.3s ease;
+    margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.bloco label {
+    color: #dad8ff;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+    letter-spacing: 0.4px;
+}
+
+.bloco input,
+.bloco select,
+.bloco textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(114, 109, 168, 0.65);
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 1rem;
+    transition: 0.2s ease;
+}
+
+.bloco input:focus,
+.bloco select:focus,
+.bloco textarea:focus {
+    outline: none;
+    border-color: #a39ef3;
+    box-shadow: 0 0 8px rgba(163, 158, 243, 0.4);
+}
+
+.bloco textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* ---------- BOTÕES ---------- */
+.save-btn,
+.pdf-btn {
+    grid-column: 1 / -1;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s ease;
+    margin-top: 15px;
+}
+
+.save-btn {
+    background: #726DA8;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #8d8adb;
+}
+
+.pdf-btn {
+    background: #4f4ab8;
+    color: white;
+    margin-top: 5px;
+}
+
+.pdf-btn:hover {
+    background: #6c66e2;
+}
+
+
+/* ---------- RESPONSIVIDADE ---------- */
+@media (max-width: 980px) {
+    .edit-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .save-btn,
+    .pdf-btn {
+        grid-column: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .edit-title {
+        font-size: 1.8rem;
+    }
+
+    .page-padding {
+        padding: 18px;
+    }
+}
+

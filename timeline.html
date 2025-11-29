@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linha do Tempo</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/timeline.css" />
+
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<!-- Stars -->
+<div class="stars" aria-hidden="true"></div>
+
+<div class="page-padding">
+
+  <!-- HEADER REAL -->
+  <header class="header">
+    <a href="index.html" class="logo">Tome of Mimics</a>
+
+    <nav class="nav">
+      <a href="personagens.html">Personagens</a>
+      <a href="timeline.html">Linha do Tempo</a>
+      <a href="conexoes.html">Conexões</a>
+    </nav>
+  </header>
+
+  <main class="timeline-root">
+
+    <!-- Seleção de personagem -->
+    <section class="timeline-section">
+      <h1 class="timeline-page-title">Linha do tempo por personagem</h1>
+      <p class="timeline-page-subtitle">Cada personagem possui sua própria linha do tempo. Registre momentos únicos da história dele.</p>
+
+      <div class="timeline-character-select-block">
+        <label class="timeline-label">Personagem</label>
+        <select id="characterSelect" class="timeline-select">
+          <option value="">– Selecione –</option>
+        </select>
+        <p class="timeline-hint">Personagens carregados da tela <strong>Personagens</strong>.</p>
+      </div>
+    </section>
+
+    <!-- Card principal -->
+    <section id="timelineCard" class="timeline-section timeline-card timeline-hidden">
+
+      <div class="timeline-card-header">
+        <h2 class="timeline-card-title">Adicionar evento</h2>
+        <p id="currentCharacterName" class="timeline-card-character"></p>
+      </div>
+
+      <div class="timeline-card-grid">
+
+        <!-- Form -->
+        <div class="timeline-form">
+
+          <div class="timeline-field">
+            <label class="timeline-label">Título</label>
+            <input id="eventTitle" class="timeline-input" placeholder="Primeiro encontro..." />
+          </div>
+
+          <div class="timeline-field">
+            <label class="timeline-label">Ano</label>
+            <input id="eventYear" type="number" class="timeline-input" placeholder="Ex: 1283" />
+          </div>
+
+          <div class="timeline-field">
+            <label class="timeline-label">Descrição</label>
+            <textarea id="eventDescription" class="timeline-textarea" rows="4" placeholder="Descreva o momento..."></textarea>
+          </div>
+
+          <button id="createEventBtn" class="timeline-button">Criar evento</button>
+        </div>
+
+        <!-- Color picker -->
+        <div class="timeline-color-area">
+          <p class="timeline-label timeline-label-center">Cor do evento</p>
+
+          <div id="colorWheel" class="timeline-color-picker-wrapper">
+            <input id="eventColor" type="color" class="timeline-color-input" value="#726DA8" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Barra -->
+    <section id="timelineBarSection" class="timeline-section timeline-hidden">
+      <div class="timeline-bar-card">
+        <p class="timeline-label">Linha do tempo</p>
+
+        <div class="timeline-bar">
+          <div id="timelineMarkers" class="timeline-markers"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista de eventos -->
+    <section id="timelineEventsSection" class="timeline-section timeline-hidden">
+      <h2 class="timeline-events-title">Eventos</h2>
+      <div id="timelineEventsList" class="timeline-events-list"></div>
+    </section>
+
+  </main>
+
+</div>
+
+<script src="js/timeline.js"></script>
+</body>
+</html>

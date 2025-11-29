@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conexões</title>
+
+  <!-- CSS global + conexoes -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/conexoes.css" />
+
+  <!-- Ícones -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <!-- Fundo de estrelas -->
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="page-padding">
+
+    <!-- HEADER -->
+    <header class="header">
+      <a href="index.html" class="logo">Tome of Mimics</a>
+      <nav class="nav">
+        <a href="personagens.html">Personagens</a>
+        <a href="timeline.html">Linha do Tempo</a>
+        <a href="conexoes.html">Conexões</a>
+      </nav>
+    </header>
+
+    <main class="connections-root">
+
+      <!-- Seleção de personagem -->
+      <section class="connections-section">
+        <h1 class="connections-title">Conexões do personagem</h1>
+        <p class="connections-subtitle">
+          Mapeie criaturas, poderes, eventos e personagens conectados ao protagonista.
+        </p>
+
+        <div class="connections-character-block">
+          <label class="connections-label">Personagem</label>
+          <select id="connectionsCharacterSelect" class="connections-select">
+            <option value="">– Selecione –</option>
+          </select>
+          <p class="connections-hint">
+            Personagens carregados da tela <strong>Personagens</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Mapa -->
+      <section class="connections-section">
+        <div id="connectionsCanvas" class="connections-canvas">
+          <div id="connectionsMap" class="connections-map"></div>
+          <p id="connectionsEmptyMessage" class="connections-empty-msg">
+            Selecione um personagem para visualizar sua teia de conexões.
+          </p>
+        </div>
+      </section>
+
+      <!-- Painel de categorias -->
+      <div id="connectionCategoryPanel" class="connection-panel connection-panel--hidden">
+        <h2 class="panel-title">Adicionar conexão</h2>
+
+        <div class="panel-types-grid">
+
+          <button class="type-card" data-type="poder">
+            <span class="type-color type-color--poder"></span>
+            <span class="type-label">Poder</span>
+          </button>
+
+          <button class="type-card" data-type="criatura">
+            <span class="type-color type-color--criatura"></span>
+            <span class="type-label">Criatura</span>
+          </button>
+
+          <button class="type-card" data-type="evento">
+            <span class="type-color type-color--evento"></span>
+            <span class="type-label">Evento</span>
+          </button>
+
+          <button class="type-card" data-type="personagem">
+            <span class="type-color type-color--personagem"></span>
+            <span class="type-label">Personagem</span>
+          </button>
+
+          <button class="type-card" data-type="equipamento">
+            <span class="type-color type-color--equipamento"></span>
+            <span class="type-label">Equipamento</span>
+          </button>
+
+        </div>
+
+        <button id="closeCategoryPanelBtn" class="panel-close-btn">Cancelar</button>
+      </div>
+
+      <!-- Painel do formulário -->
+      <div id="connectionFormPanel" class="connection-panel connection-panel--hidden">
+        <h2 id="connectionFormTitle" class="panel-title">Nova conexão</h2>
+
+        <div class="panel-field">
+          <label class="connections-label">Nome</label>
+          <input id="connectionNameInput" class="connections-input" placeholder="Ex: Garras Sombrinas" />
+        </div>
+
+        <div class="panel-field">
+          <label class="connections-label">Descrição</label>
+          <textarea id="connectionDescriptionInput" class="connections-textarea" placeholder="Detalhes sobre a conexão..."></textarea>
+        </div>
+
+        <div class="panel-actions">
+          <button id="createConnectionBtn" class="panel-primary-btn">Salvar</button>
+          <button id="cancelConnectionBtn" class="panel-secondary-btn">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Painel de ações do nódulo -->
+      <div id="nodeActionsPanel" class="connection-panel connection-panel--hidden">
+        <h2 class="panel-title">Nódulo</h2>
+
+        <p id="nodeActionsName" class="node-actions-name"></p>
+        <p id="nodeActionsDescription" class="node-actions-description"></p>
+
+        <div class="panel-actions panel-actions--vertical">
+          <button id="editNodeBtn" class="panel-primary-btn">Editar nódulo</button>
+          <button id="toggleImportantBtn" class="panel-primary-btn">Destacar como importante</button>
+          <button id="deleteNodeBtn" class="panel-secondary-btn">Excluir nódulo</button>
+          <button id="closeNodeActionsBtn" class="panel-secondary-btn">Fechar</button>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="js/conexoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+/* ---------------- Geral ---------------- */
+
+:root{
+  --bg: #2b2845;
+  --surface: #726DA8;
+  --accent: #FFCC00;
+  --muted: rgba(255,255,255,0.95);
+}
+
+* { box-sizing: border-box; margin:0; padding:0; }
+html,body { 
+  height:100%;
+  margin: 0;
+ }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: white;
+  background: var(--bg);
+  -webkit-font-smoothing:antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('/mnt/data/2eecc7c2-7941-4476-8058-e8e61ed9c83f.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.page-padding { 
+  padding: 20px; 
+  position: relative; 
+  z-index: 1; 
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------------- Header ---------------- */
+
+.header {
+  background: var(--surface);
+  padding: 12px 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo { font-size: 22px; font-weight: 700; }
+.nav a { color: white; text-decoration: none; margin-left: 18px; font-size: 16px; }
+.nav a:hover { color: var(--accent); }
+
+/* ---------------- Hero ---------------- */
+
+.hero { margin-top: 40px; }
+.hero-content h1 { font-size: 42px; max-width: 720px; line-height:1.05; }
+.hero-content p { margin-top: 12px; font-size: 18px; max-width: 680px; opacity: 0.92; }
+
+.cta {
+  margin-top: 22px;
+  padding: 12px 20px;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight:700;
+  transition: background .22s ease, color .22s ease, transform .12s ease;
+}
+
+.cta:hover { 
+  background: linear-gradient(45deg, #FFCC00, #726DA8); 
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* ---------------- Features ---------------- */
+
+.features { margin-top: 70px; display:flex; flex-direction:column; gap:32px; }
+.feature-card {
+  display:flex; align-items:center; justify-content:space-between;
+  background: rgba(255,255,255,0.04); padding:22px; border-radius:12px;
+  backdrop-filter: blur(6px);
+}
+.feature-text h3 { font-size: 24px; margin-bottom: 8px; }
+.feature-text p { font-size: 16px; opacity: 0.9; max-width: 60%; }
+
+.feature-icon-wrapper {
+  width: 90px;
+  height: 90px;
+  border-radius: 14px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ícone Lucide → tamanho apenas */
+.feature-icon svg {
+  width: 48px;
+  height: 48px;
+  stroke-width: 2.2;
+}
+
+/* ---------------- Footer ---------------- */
+
+.footer {
+  margin-top: 80px;
+  background: var(--surface);
+  padding: 18px;
+  border-radius: 10px;
+  text-align:left;
+}
+
+/* ---------------- Stars ---------------- */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -3;
+}
+
+.star {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: twinkle 1.3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 1; transform: scale(2); }
+}
+
+@media (max-width:720px) {
+  .hero-content h1 { font-size: 28px; }
+  .feature-text p { max-width: 100%; }
+  .feature-icon-wrapper { width: 72px; height:72px; }
+  .feature-icon svg { width: 40px; height:40px; }
+}
+
+/*--------------- Personagens --------------- */
+
+.personagens-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.card-personagem {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #726DA8;
+  border-radius: 14px;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: 0.2s ease;
+  transform-style: preserve-3d;   /* + efeito 3D */
+  will-change: transform;         /* + performance */
+}
+
+.card-personagem:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.45);
+}
+
+.card-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  opacity: 0.7;
+  border: 2px dashed #726DA8;
+}
+
+.card-add:hover {
+  opacity: 1;
+  border-color: #c9a8ff;
+}
+
+
+.edit-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+.edit-title {
+  font-size: 2.2rem;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.edit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.edit-block label {
+  color: #c7c4ff;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.edit-block textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #726DA8;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.edit-block textarea {
+  min-height: 120px;
+}
+
+.save-btn {
+  margin-top: 35px;
+  width: 100%;
+  padding: 14px;
+  background: #726DA8;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  background: #8c88d6;
+}
+
+/* Header interno do card: título + botão lixo */
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-header-row h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Botão de deletar */
+.btn-delete {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Infos dentro do card */
+.card-sistema {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.card-meta {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.card-meta--vazia {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* Mensagem quando não há personagens */
+.lista-vazia-msg {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  padding: 6px 2px;
+}
+
+/* Card de adicionar com layout interno */
+.card-add-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.card-add-inner i[data-lucide] svg,
+.card-add i[data-lucide] svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Corrige a cor do logo quando ele é um link */
+.header .logo {
+  color: #ffffff;          /* deixa branco de novo */
+  text-decoration: none;   /* remove sublinhado */
+}
+
+.header .logo:hover {
+  opacity: 0.9;            /* leve feedback no hover */
+}
+
+@media (max-width: 480px) {
+    .nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
